@@ -1,0 +1,18 @@
+{
+  "name": "vibe-learning",
+  "version": "1.0.0",
+  "description": "Vibe Learning：问一句，AI 边讲边画一张图讲给你听。在 Windows 上运行，使用你自己的 Codex。",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/hustqjw/vibe-learning-codex.git" },
+  "bin": { "vibe-learning": "serve.mjs" },
+  "scripts": {
+    "start": "node serve.mjs",
+    "stop": "node serve.mjs stop",
+    "setup": "node setup.mjs",
+    "test": "node test.mjs",
+    "check": "node check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

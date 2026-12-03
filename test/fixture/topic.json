@@ -1,0 +1,13 @@
+{
+  "schema": 2,
+  "slug": "fixture",
+  "title": "Windows Codex 测试主题",
+  "scope": "验证页面布局与交互",
+  "learner": "测试学习者",
+  "sources": [],
+  "brief": "用于 check.mjs 的最小测试项目。",
+  "starters": [
+    "继续测试"
+  ],
+  "createdAt": "2026-12-03T00:00:00.000Z"
+}
