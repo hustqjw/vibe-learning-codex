@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { findCodex } from './codex-path.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const NAME = 'Vibe Learning';
@@ -15,9 +16,10 @@ const notes = [];
 
 const codex = findCodex();
 if (!codex) {
-  console.error('找不到 Codex CLI（codex 命令）。先安装 Codex、运行 codex 登录，再重试。');
+  console.error('找不到 Codex CLI。请安装 Codex Desktop 或 Codex CLI，完成登录后重试。');
   process.exit(1);
 }
+process.env.VIBE_LEARNING_CODEX_COMMAND = codex;
 try {
   execFileSync(codex, ['login', 'status'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 20000 });
 } catch {
@@ -60,26 +62,20 @@ console.log(`
   · Codex 在临时工作区运行；只有 files/ 里的补充资料会同步回学习项目。
 ${notes.length ? '\n还要注意\n' + notes.map((n) => '  · ' + n).join('\n') + '\n' : ''}`);
 
-function findCodex() {
-  if (process.env.VIBE_LEARNING_CODEX_COMMAND) return process.env.VIBE_LEARNING_CODEX_COMMAND;
-  try {
-    if (process.platform === 'win32') return execFileSync('where.exe', ['codex'], { encoding: 'utf8' }).split(/\r?\n/).find(Boolean)?.trim() || '';
-    return execFileSync('/bin/sh', ['-c', 'command -v codex'], { encoding: 'utf8' }).trim();
-  } catch { return ''; }
-}
-
 function setupWindows() {
   const localAppData = process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local');
   const appDir = process.env.VIBE_LEARNING_APP_DIR || path.join(localAppData, 'Programs', NAME);
   const desktop = process.env.VIBE_LEARNING_DESKTOP || path.join(os.homedir(), 'Desktop');
   const startMenu = path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Microsoft', 'Windows', 'Start Menu', 'Programs');
+  const systemPowerShell = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+  const powershell = fs.existsSync(systemPowerShell) ? systemPowerShell : 'powershell.exe';
   fs.mkdirSync(appDir, { recursive: true });
   const script = path.join(HERE, 'windows', 'create-shortcut.ps1');
   const links = [path.join(appDir, NAME + '.lnk'), path.join(desktop, NAME + '.lnk')];
   if (!process.env.VIBE_LEARNING_APP_DIR && !process.env.VIBE_LEARNING_DESKTOP) links.push(path.join(startMenu, NAME + '.lnk'));
   for (const link of links) {
     try {
-      execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-Link', link, '-Node', process.execPath, '-Server', path.join(HERE, 'serve.mjs'), '-WorkingDirectory', HERE], { stdio: 'ignore' });
+      execFileSync(powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-Link', link, '-Node', process.execPath, '-Server', path.join(HERE, 'serve.mjs'), '-WorkingDirectory', HERE], { stdio: 'ignore' });
       console.log(`放好了快捷方式：${link}`);
     } catch { notes.push(`快捷方式没能创建：${link}`); }
   }

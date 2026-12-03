@@ -13,8 +13,17 @@ if (-not $node) { throw 'Node.js 18 or newer is required. Install it from https:
 $nodeMajor = [int](& $node.Source -p "process.versions.node.split('.')[0]")
 if ($nodeMajor -lt 18) { throw "Node.js 18 or newer is required; found major version $nodeMajor." }
 
-$codex = Get-Command codex -ErrorAction SilentlyContinue
-if (-not $codex) { throw 'Codex CLI was not found. Install Codex and sign in before continuing.' }
+$codexCommand = Get-Command codex -ErrorAction SilentlyContinue
+$codex = if ($codexCommand) { $codexCommand.Source } else { $null }
+if (-not $codex) {
+  $codex = Get-AppxPackage -Name 'OpenAI.Codex*' -ErrorAction SilentlyContinue |
+    Sort-Object Version -Descending |
+    ForEach-Object { Join-Path $_.InstallLocation 'app\resources\codex.exe' } |
+    Where-Object { Test-Path -LiteralPath $_ } |
+    Select-Object -First 1
+}
+if (-not $codex) { throw 'Codex was not found. Install Codex Desktop or Codex CLI and sign in before continuing.' }
+$env:VIBE_LEARNING_CODEX_COMMAND = $codex
 
 if ($sourcePath -ne $targetPath) {
   New-Item -ItemType Directory -Path $targetPath -Force | Out-Null

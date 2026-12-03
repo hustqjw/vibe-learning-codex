@@ -44,7 +44,7 @@ powershell -ExecutionPolicy Bypass -File (Join-Path $vl 'install.ps1')
 ## 排查
 
 - 首页打不开：运行 `node (Join-Path $vl 'serve.mjs')`，查看 `%USERPROFILE%\.vibe-learning\server.log`。
-- 找不到 Codex：运行 `codex --version`，确认 Codex CLI 在 PATH 中。
+- 找不到 Codex：确认 Codex Desktop 或 Codex CLI 已安装。Windows 安装器会自动查找桌面版内置的 `codex.exe`，不要求它在 PATH 中。
 - 没有登录：运行 `codex login status`；未登录时运行 `codex` 完成登录。
 - 网络错误：先确认终端里的 Codex 能正常回答，再检查代理或防火墙。
 - 用量到上限：等待额度恢复后重试。

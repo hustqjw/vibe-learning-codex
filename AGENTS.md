@@ -34,6 +34,7 @@
 | `SKILL.md` | Codex skill：打开、我想学 X、更新、排错、卸载 |
 | `install.ps1` | Windows 安装和更新：复制到 `~/.agents/skills/vibe-learning/`，运行 `setup.mjs` |
 | `setup.mjs` | 检查 Codex、创建 Windows 快捷方式、打开首页 |
+| `codex-path.mjs` | 查找 PATH 中的 Codex CLI；Windows 上也查找 Codex Desktop 的 AppX 内置 `codex.exe` |
 | `serve.mjs` | 本机服务，也是命令行：`node serve.mjs` 打开首页，`node serve.mjs <项目>` 打开某个项目，`stop` 关掉，`run` 前台运行。首页、开新项目（后台开题）、学习页、存取问答、提问都在这里 |
 | `render.mjs` | 现场把 `topic.json` 和回答格式填进 `template.html`；首页的项目列表；检查一个项目的数据格式 |
 | `template.html` | 学习页，所有项目共用，不为某个项目改它。AI 画的 SVG 在这里清理（去掉脚本和外部资源、给 id 加前缀）后放进页面 |

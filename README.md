@@ -24,7 +24,7 @@
 
 - Windows 10 或 Windows 11。
 - Node.js 18 或更高版本。
-- 已安装并登录的 Codex CLI；先在 PowerShell 运行 `codex`，确认可以正常对话。
+- 已安装并登录的 Codex Desktop 或 Codex CLI。Windows 安装器会自动查找桌面版内置的 `codex.exe`，不要求它已经加入 PowerShell 的 `PATH`。
 
 ## 安装
 
